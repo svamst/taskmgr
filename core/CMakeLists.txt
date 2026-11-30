@@ -25,5 +25,5 @@ target_compile_features(taskmgr_core PUBLIC cxx_std_20)
 
 target_link_libraries(taskmgr_core
     PRIVATE
-        SQLite::SQLite3
+        SQLite3::SQLite3
         taskmgr_warnings)
