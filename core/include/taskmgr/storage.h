@@ -12,6 +12,7 @@
 struct sqlite3;
 
 namespace taskmgr {
+    class Storage {
     private:
         struct Closer {
             void operator()(sqlite3* db) const noexcept;
@@ -25,7 +26,6 @@ namespace taskmgr {
         bool has_children(TaskId id) const;
 
         std::unique_ptr<sqlite3, Closer> db_;
-    class Storage {
     public:
         static Storage open(const std::filesystem::path& path);
 

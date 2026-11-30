@@ -136,6 +136,7 @@ namespace taskmgr {
         }
         Storage storage{std::move(db)};
         storage.configure(/*wal=*/false);
+        storage.migrate();
         return storage;
     }
 
