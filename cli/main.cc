@@ -15,7 +15,8 @@ int main(int argc, char** argv) {
     std::ios::sync_with_stdio(false);
 
     try {
-        taskmgr::Storage db = taskmgr::Storage::open(taskmgr::database_path());
+        const auto path = taskmgr::database_path();
+        taskmgr::Storage db = taskmgr::Storage::open(path);
 
         taskmgr::cli::Context ctx{
             .db = db,
@@ -24,6 +25,8 @@ int main(int argc, char** argv) {
             .err = std::cerr,
             .interactive = isatty(STDIN_FILENO) == 1,
             .color = taskmgr::cli::color_wanted(),
+            .terminal = isatty(STDIN_FILENO) == 1 && isatty(STDOUT_FILENO) == 1,
+            .db_path = path,
             .now = taskmgr::now(),
         };
         return taskmgr::cli::run(argc, argv, ctx);

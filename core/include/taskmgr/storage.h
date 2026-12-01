@@ -52,6 +52,8 @@ namespace taskmgr {
         std::optional<Task> get(TaskId id) const;
         std::vector<Task> all() const;
 
+        void update(TaskId id, const TaskPatch& patch);
+
         void rename(TaskId id, std::string_view title);
         void set_due(TaskId id, std::optional<TimePoint> due);
         void set_categories(TaskId id, CategoryMask categories);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <filesystem>
 #include <taskmgr/storage.h>
 #include <taskmgr/task.h>
 
@@ -20,6 +21,10 @@ namespace taskmgr::cli {
         bool interactive = false;
 
         bool color = false;
+
+        bool terminal = false;
+
+        std::filesystem::path db_path{};
 
         TimePoint now{};
     };

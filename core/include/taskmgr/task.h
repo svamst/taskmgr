@@ -28,4 +28,12 @@ namespace taskmgr {
         std::optional<CategoryMask> categories{};
         std::optional<TimePoint> due{};
     };
+    struct TaskPatch {
+        std::optional<std::string> title{};
+        
+        std::optional<std::optional<TimePoint>> due{};
+        std::optional<CategoryMask> categories{};
+
+        bool empty() const noexcept { return !title && !due && !categories; }
+    };
 }

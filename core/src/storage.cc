@@ -314,32 +314,58 @@ namespace taskmgr {
         return result;
     }
 
+    void Storage::update(TaskId id, const TaskPatch& patch) {
+        std::optional<std::string> title;
+        if (patch.title) {
+            title = normalize_title(*patch.title);
+        }
+
+        sqlite::Transaction tx{db_.get()};
+
+        sqlite::Statement exists{db_.get(), "SELECT EXISTS (SELECT 1 FROM tasks WHERE id = ?1)"};
+        exists.bind_int64(1, id).step();
+        if (exists.column_int64(0) == 0) {
+            no_such_task(id);
+        }
+
+        if (title) {
+            sqlite::Statement st{db_.get(), "UPDATE tasks SET title = ?2 WHERE id = ?1"};
+            st.bind_int64(1, id).bind_text(2, *title).run();
+        }
+        if (patch.due) {
+            sqlite::Statement st{db_.get(), "UPDATE tasks SET due = ?2 WHERE id = ?1"};
+            st.bind_int64(1, id);
+            if (*patch.due) {
+                st.bind_int64(2, to_db(**patch.due));
+            } else {
+                st.bind_null(2);
+            }
+            st.run();
+        }
+        if (patch.categories) {
+            require_known_categories(*patch.categories);
+            sqlite::Statement st{db_.get(), "UPDATE tasks SET categories = ?2 WHERE id = ?1"};
+            st.bind_int64(1, id).bind_int64(2, to_db(*patch.categories)).run();
+        }
+        tx.commit();
+    }
+
     void Storage::rename(TaskId id, std::string_view title) {
-        const std::string normalized = normalize_title(title);
-        sqlite::Statement st{db_.get(), "UPDATE tasks SET title = ?2 WHERE id = ?1"};
-        st.bind_int64(1, id).bind_text(2, normalized).run();
-        require_changed(db_.get(), id);
+        TaskPatch patch;
+        patch.title = std::string{title};
+        update(id, patch);
     }
 
     void Storage::set_due(TaskId id, std::optional<TimePoint> due) {
-        sqlite::Statement st{db_.get(), "UPDATE tasks SET due = ?2 WHERE id = ?1"};
-        st.bind_int64(1, id);
-        if (due) {
-            st.bind_int64(2, to_db(*due));
-        } else {
-            st.bind_null(2);
-        }
-        st.run();
-        require_changed(db_.get(), id);
+        TaskPatch patch;
+        patch.due = due;
+        update(id, patch);
     }
 
     void Storage::set_categories(TaskId id, CategoryMask categories) {
-        sqlite::Transaction tx{db_.get()};
-        require_known_categories(categories);
-        sqlite::Statement st{db_.get(), "UPDATE tasks SET categories = ?2 WHERE id = ?1"};
-        st.bind_int64(1, id).bind_int64(2, to_db(categories)).run();
-        require_changed(db_.get(), id);
-        tx.commit();
+        TaskPatch patch;
+        patch.categories = categories;
+        update(id, patch);
     }
 
     bool Storage::has_children(TaskId id) const {

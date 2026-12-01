@@ -5,6 +5,7 @@
 #include <taskmgr/categories.h>
 #include <taskmgr/error.h>
 #include <taskmgr/version.h>
+#include <taskmgr/tui.h>
 
 #include <CLI/CLI.hpp>
 
@@ -188,6 +189,10 @@ namespace taskmgr::cli {
                 return run_edit(ctx, edit_options);
             }
 
+            //ctx.out << app.help();
+            if (ctx.terminal) {
+                return tui::run(ctx.db, ctx.db_path);
+            }
             ctx.out << app.help();
             return exit_ok;
         } catch (const Error& e) {

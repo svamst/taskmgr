@@ -26,6 +26,7 @@ target_link_libraries(taskmgr_cli
     PUBLIC
         taskmgr::core
     PRIVATE
+        taskmgr::tui
         CLI11::CLI11
         taskmgr_warnings)
 
