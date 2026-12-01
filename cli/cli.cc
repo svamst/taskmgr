@@ -55,7 +55,7 @@ namespace taskmgr::cli {
     int run(int argc, const char* const* argv, Context& ctx) {
         const CategoryList categories = ctx.db.categories();
 
-        CLI::App app{"Task manager for the terminal and i3", "taskmgr"};
+        CLI::App app{"Task manager", "taskmgr"};
         app.set_version_flag("--version", std::string{version}, "Print version and exit");
         app.require_subcommand(0, 1);
         app.footer("Examples:\n"

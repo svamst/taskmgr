@@ -6,9 +6,9 @@
 
 namespace taskmgr {
     namespace {
-        constexpr std::array<std::string_view, 13> reserved_names = {
-            "all",       "color",    "config", "db",    "done",    "due",     "help",
-            "milestone", "no-color", "plain",  "quiet", "verbose", "version",
+        constexpr std::array<std::string_view, 15> reserved_names = {
+            "all", "color", "config", "db", "done", "due", "help", "milestone",
+            "no-categories", "no-color", "plain", "quiet", "title", "verbose", "version",
         };
         
         static_assert(std::is_sorted(reserved_names.begin(), reserved_names.end()),

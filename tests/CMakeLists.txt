@@ -16,13 +16,16 @@ add_executable(taskmgr_tests
     test_datetime.cc
     test_paths.cc
     test_storage.cc
-    test_tree.cc)
+    test_tree.cc
+    test_cli.cc
+)
 
 find_package(SQLite3 REQUIRED)
 
 target_link_libraries(taskmgr_tests
     PRIVATE
         taskmgr::core
+        taskmgr::cli
         doctest::doctest
         SQLite3::SQLite3
         taskmgr_warnings)
