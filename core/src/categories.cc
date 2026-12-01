@@ -93,4 +93,29 @@ namespace taskmgr {
         }
         return mask;
     }
+
+    std::optional<CategoryMask> CategoryList::parse(std::string_view text) const {
+        constexpr std::string_view separators = " \t,";
+        CategoryMask mask = 0;
+
+        while (true) {
+            const auto start = text.find_first_not_of(separators);
+            if (start == std::string_view::npos) {
+                break;
+            }
+            text.remove_prefix(start);
+            std::string_view word = text.substr(0, text.find_first_of(separators));
+            text.remove_prefix(word.size());
+
+            if (word.starts_with("--")) {
+                word.remove_prefix(2);
+            }
+            const Category* category = find(word);
+            if (category == nullptr) {
+                return std::nullopt;
+            }
+            mask |= category->mask();
+        }
+        return mask;
+    }
 }

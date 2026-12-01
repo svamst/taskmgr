@@ -39,9 +39,10 @@ if(TASKMGR_SANITIZE)
 endif()
 
 add_subdirectory(core)
+add_subdirectory(cli)
+add_subdirectory(tui)
 
 if(TASKMGR_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
-    add_subdirectory(cli)
 endif()

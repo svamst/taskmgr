@@ -10,7 +10,8 @@ add_library(taskmgr_core STATIC
     src/paths.cc
     src/sqlite.cc
     src/storage.cc
-    src/tree.cc)
+    src/tree.cc
+    src/view.cc)
 
 add_library(taskmgr::core ALIAS taskmgr_core)
 

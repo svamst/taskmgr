@@ -25,4 +25,12 @@ namespace taskmgr {
     std::chrono::year_month_day local_date(TimePoint tp);
 
     TimePoint now();
+
+    enum class DueState {
+        upcoming,
+        today,
+        overdue,
+    };
+
+    DueState due_state(TimePoint due, TimePoint now);
 }

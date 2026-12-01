@@ -162,4 +162,14 @@ namespace taskmgr {
     TimePoint now() {
         return floor<seconds>(system_clock::now());
     }
+
+        DueState due_state(TimePoint due, TimePoint now) {
+        if (due < now) {
+            return DueState::overdue;
+        }
+        if (local_date(due) == local_date(now)) {
+            return DueState::today;
+        }
+        return DueState::upcoming;
+    }
 }

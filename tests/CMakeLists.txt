@@ -18,6 +18,9 @@ add_executable(taskmgr_tests
     test_storage.cc
     test_tree.cc
     test_cli.cc
+    test_view.cc
+    test_keymap.cc
+    test_tui.cc
 )
 
 find_package(SQLite3 REQUIRED)
@@ -26,8 +29,10 @@ target_link_libraries(taskmgr_tests
     PRIVATE
         taskmgr::core
         taskmgr::cli
+        taskmgr::tui
         doctest::doctest
         SQLite3::SQLite3
         taskmgr_warnings)
 
 add_test(NAME core COMMAND taskmgr_tests)
+target_include_directories(taskmgr_tests PRIVATE ${PROJECT_SOURCE_DIR}/tui)

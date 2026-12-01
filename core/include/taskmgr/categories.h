@@ -38,6 +38,8 @@ namespace taskmgr {
 
         CategoryMask mask_of(std::span<const std::string> names) const;
 
+        std::optional<CategoryMask> parse(std::string_view text) const;
+
         auto begin() const noexcept { return categories_.begin(); }
         auto end() const noexcept { return categories_.end(); }
         std::size_t size() const noexcept { return categories_.size(); }
