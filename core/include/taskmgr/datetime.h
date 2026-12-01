@@ -22,6 +22,7 @@ namespace taskmgr {
     std::string format_due(TimePoint tp);
     std::string format_date(TimePoint tp);
     std::string format_time(TimePoint tp);
+    std::chrono::year_month_day local_date(TimePoint tp);
 
     TimePoint now();
 }

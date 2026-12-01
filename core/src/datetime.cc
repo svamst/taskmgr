@@ -153,6 +153,12 @@ namespace taskmgr {
         return format_tm(tp, "%H:%M");
     }
 
+    year_month_day local_date(TimePoint tp) {
+        const std::tm tm = local_tm(tp);
+        return year{tm.tm_year + 1900} / month{static_cast<unsigned>(tm.tm_mon + 1)} /
+            day{static_cast<unsigned>(tm.tm_mday)};
+    }
+
     TimePoint now() {
         return floor<seconds>(system_clock::now());
     }

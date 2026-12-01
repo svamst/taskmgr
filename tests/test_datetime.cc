@@ -89,3 +89,8 @@ TEST_CASE("later local time gives later time point") {
     CHECK(*b - *a == minutes{1});
     CHECK(*a < *c);
 }
+TEST_CASE("local_date uses local time, not UTC") {
+    const auto tp = parse_due("03.12.26 00:30");
+    REQUIRE(tp.has_value());
+    CHECK(local_date(*tp) == year_month_day{year{2026}, month{12}, day{3}});
+}
