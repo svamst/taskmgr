@@ -24,7 +24,7 @@ Written in C++26 on top of SQLite and [FTXUI](https://github.com/ArthurSonzogni/
   clear errors instead of hanging when stdin is not a terminal.
 - **TUI** with vim-style keys: tabs per category, folding, search, week and month calendar.
 - **Live updates.** The TUI notices changes made from another terminal and redraws at once.
-- Overdue deadlines are red, today's are yellow (respects [`NO_COLOR`](https://no-color.org)).
+- Overdue deadlines are red, today's are yellow.
 
 ## Requirements
 
