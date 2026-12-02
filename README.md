@@ -2,7 +2,7 @@
 
 ![taskmgr WIP status](docs/wip_2.png)
 
-A small task manager for the terminal. A quick CLI for adding things on the fly,
+Minimalistic task manager for the terminal. A quick CLI for adding things on the fly,
 and a full-screen TUI with a task tree, tabs and a calendar.
 
 Written in C++26 on top of SQLite and [FTXUI](https://github.com/ArthurSonzogni/FTXUI).
